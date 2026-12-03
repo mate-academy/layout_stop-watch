@@ -1,0 +1,77 @@
+body {
+  margin: 0;
+}
+
+.container {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.stopwatch {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80vmin;
+  height: 80vmin;
+  border: 1vmin dotted #000;
+  border-radius: 50%;
+}
+
+.stopwatch__center {
+  z-index: 3;
+  height: 5vmin;
+  width: 5vmin;
+  background-color: #f6a603;
+  border-radius: 50%;
+}
+
+.stopwatch__minutes {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  height: 20vmin;
+  width: 3vmin;
+  background-color: #0700ff;
+  transform-origin: bottom center;
+  animation-name: clock;
+  animation-duration: 3600s;
+  animation-timing-function: steps(60);
+  animation-iteration-count: infinite;
+}
+
+.stopwatch__seconds {
+  z-index: 2;
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  height: 38vmin;
+  width: 1.5vmin;
+  background-color: #2c8000;
+  transform-origin: bottom center;
+  animation-name: clock;
+  animation-duration: 60s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.stopwatch--speed-up .stopwatch__minutes {
+  animation-duration: 600s;
+}
+
+.stopwatch--speed-up .stopwatch__seconds {
+  animation-duration: 10s;
+}
+
+@keyframes clock {
+  from {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(360deg);
+  }
+}
