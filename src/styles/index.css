@@ -3,13 +3,26 @@ body {
 }
 
 .container {
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
 }
 
-.center {
+.stopwatch {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80vmin;
+  height: 80vmin;
+  border: 1vmin dotted #000;
+  border-radius: 50%;
+}
+
+.stopwatch__center {
   z-index: 3;
   height: 5vmin;
   width: 5vmin;
@@ -17,7 +30,7 @@ body {
   border-radius: 50%;
 }
 
-.minutes {
+.stopwatch__minutes {
   position: absolute;
   bottom: 50%;
   left: 50%;
@@ -31,7 +44,7 @@ body {
   animation-iteration-count: infinite;
 }
 
-.seconds {
+.stopwatch__seconds {
   z-index: 2;
   position: absolute;
   bottom: 50%;
@@ -46,22 +59,11 @@ body {
   animation-iteration-count: infinite;
 }
 
-.stopwatch {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 80vmin;
-  height: 80vmin;
-  border: 1vmin dotted #000;
-  border-radius: 50%;
-}
-
-.stopwatch--speed-up .minutes {
+.stopwatch--speed-up .stopwatch__minutes {
   animation-duration: 600s;
 }
 
-.stopwatch--speed-up .seconds {
+.stopwatch--speed-up .stopwatch__seconds {
   animation-duration: 10s;
 }
 
