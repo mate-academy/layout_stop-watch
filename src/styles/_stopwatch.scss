@@ -1,0 +1,56 @@
+@use 'mixins' as *;
+
+.stopwatch {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80vmin;
+  height: 80vmin;
+  border-radius: 50%;
+  border: 1vmin dotted #000;
+
+  &__hand {
+    position: absolute;
+    bottom: 50%;
+    transform-origin: bottom center;
+
+    &--minutes {
+      @include watch-default(3vmin, 20vmin, #0700ff, 1);
+
+      animation: spin 3600s steps(60, end) infinite;
+    }
+
+    &--seconds {
+      @include watch-default(1.5vmin, 38vmin, #2c8000, 2);
+
+      animation: spin 60s linear infinite;
+    }
+  }
+
+  &__center {
+    @include watch-default(5vmin, 5vmin, #f6a603, 3);
+
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  &--speed-up {
+    & .stopwatch__hand--minutes {
+      animation-duration: 600s;
+    }
+
+    & .stopwatch__hand--seconds {
+      animation-duration: 10s;
+    }
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
