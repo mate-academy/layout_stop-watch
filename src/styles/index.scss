@@ -1,3 +1,61 @@
+@import 'variables';
+@import 'animations';
+
 body {
   margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stopwatch {
+  position: relative;
+  width: $stopwach-size;
+  height: $stopwach-size;
+  border: 1vmin dotted #000;
+  border-radius: 50%;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: $stopwach-center-size;
+    height: $stopwach-center-size;
+    background: $center-color;
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  &__minute-hand {
+    height: $minute-hand-length;
+    width: $minute-hand-width;
+    background: $minute-hand-color;
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - #{$minute-hand-width} / 2);
+    transform-origin: bottom center;
+    animation: clock-rotate 3600s steps(60, end) infinite;
+  }
+
+  &__second-hand {
+    height: $second-hand-length;
+    width: $second-hand-width;
+    background-color: $second-hand-color;
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - #{$second-hand-width} / 2);
+    transform-origin: bottom center;
+    animation: clock-rotate 60s linear infinite;
+  }
+
+  &--speed-up &__minute-hand {
+    animation-duration: 600s;
+  }
+
+  &--speed-up &__second-hand {
+    animation-duration: 10s;
+  }
 }
