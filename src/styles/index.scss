@@ -20,6 +20,8 @@ body {
 }
 
 .stopwatch {
+  -animate-duration: 60s;
+
   width: $stopwatch-size;
   height: $stopwatch-size;
   border: $stopwatch-border dotted $border-color;
@@ -68,11 +70,11 @@ body {
 }
 
 @keyframes rotate-handler {
-  0% {
+  from {
     transform: rotate(0);
   }
 
-  100% {
+  to {
     transform: rotate(360deg);
   }
 }
