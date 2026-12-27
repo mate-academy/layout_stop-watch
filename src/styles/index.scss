@@ -1,3 +1,78 @@
+$stopwatch-size: 80vmin;
+$stopwatch-border: 1vmin;
+$minutes-arrow-width: 3vmin;
+$minutes-arrow-height: 20vmin;
+$seconds-arrow-width: 1.5vmin;
+$seconds-arrow-height: 38vmin;
+$middle-size: 5vmin;
+$minutes-arrow-color: #0700ff;
+$seconds-arrow-color: #2c8000;
+$middle-color: #f6a603;
+$border-color: #000;
+$animation-duration: 10s;
+
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stopwatch {
+  width: $stopwatch-size;
+  height: $stopwatch-size;
+  border: $stopwatch-border dotted $border-color;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+
+  &--speed-up {
+    --animate-duration: #{$animation-duration};
+  }
+
+  &__minutes-arrow {
+    transform-origin: bottom;
+    animation: rotate-handler calc(var(--animate-duration) * 60) steps(60)
+      infinite;
+    width: $minutes-arrow-width;
+    height: $minutes-arrow-height;
+    background-color: $minutes-arrow-color;
+    position: absolute;
+    bottom: 40vmin;
+    left: 38.5vmin;
+    transform: rotate(0);
+  }
+
+  &__seconds-arrow {
+    transform-origin: bottom;
+    animation: rotate-handler var(--animate-duration) linear infinite;
+    width: $seconds-arrow-width;
+    height: $seconds-arrow-height;
+    background-color: $seconds-arrow-color;
+    position: absolute;
+    bottom: 40vmin;
+    left: 39.25vmin;
+    transform: rotate(0);
+  }
+
+  &__middle {
+    width: $middle-size;
+    height: $middle-size;
+    border-radius: 50%;
+    background-color: $middle-color;
+    z-index: 1;
+  }
+}
+
+@keyframes rotate-handler {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
